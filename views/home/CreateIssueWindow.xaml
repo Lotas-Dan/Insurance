@@ -1,0 +1,29 @@
+<Window x:Class="InsuranceApp.views.home.CreateIssueWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Нова претензія" Height="550" Width="500"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize">
+    
+    <Border Background="#12151F" CornerRadius="18" BorderThickness="1" BorderBrush="#2A2F48" Padding="30">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+        
+        <StackPanel>
+            <TextBlock Text="📝 Створення нової претензії" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+            
+            <TextBlock Text="Виберіть поліс:" Foreground="#8B93B0" FontSize="12" FontWeight="Medium" Margin="0,0,0,6"/>
+            <ComboBox x:Name="PolicyComboBox" MinHeight="38" Margin="0,0,0,15"/>
+            
+            <TextBlock Text="Опис випадку:" Foreground="#8B93B0" FontSize="12" FontWeight="Medium" Margin="0,0,0,6"/>
+            <TextBox x:Name="DescriptionBox" Height="100" TextWrapping="Wrap" AcceptsReturn="True" 
+                     VerticalScrollBarVisibility="Auto" FontSize="13" Margin="0,0,0,20"/>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelBtn" Content="Скасувати" Width="110" Height="38" Background="#252A42" Foreground="White" FontWeight="SemiBold" Cursor="Hand" Margin="0,0,10,0" BorderThickness="0" Click="CancelBtn_Click"/>
+                <Button x:Name="SubmitBtn" Content="Відправити" Width="130" Height="38" Background="#16A34A" Foreground="White" FontWeight="Bold" Cursor="Hand" BorderThickness="0" Click="SubmitBtn_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

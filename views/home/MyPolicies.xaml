@@ -1,0 +1,111 @@
+<UserControl x:Class="InsuranceApp.views.home.MyPolicies"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="550" d:DesignWidth="740" d:Opacity="1"
+             Style="{StaticResource AnimatedUserControl}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📄 Мої страхові поліси" 
+                   Style="{StaticResource PageTitle}"
+                   Margin="0,0,0,24"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,24">
+            <Border CornerRadius="14" Width="190" Height="95" Margin="0,0,16,0" 
+                    BorderBrush="#2A2F48" BorderThickness="1" ClipToBounds="True">
+                <Border.Background>
+                    <SolidColorBrush Color="#1E2238"/>
+                </Border.Background>
+                <Grid>
+                    <Rectangle Width="4" Fill="#2563EB" HorizontalAlignment="Left" RadiusX="2" RadiusY="2"/>
+                    <StackPanel VerticalAlignment="Center" Margin="20,0,16,0">
+                        <TextBlock Text="Активні поліси" Foreground="#6B7294" FontSize="12" FontWeight="Medium"/>
+                        <TextBlock x:Name="ActivePoliciesCount" Text="0" Foreground="White" FontSize="30" FontWeight="Bold" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border CornerRadius="14" Width="230" Height="95"
+                    BorderBrush="#2A2F48" BorderThickness="1" ClipToBounds="True">
+                <Border.Background>
+                    <SolidColorBrush Color="#1E2238"/>
+                </Border.Background>
+                <Grid>
+                    <Rectangle Width="4" Fill="#F59E0B" HorizontalAlignment="Left" RadiusX="2" RadiusY="2"/>
+                    <StackPanel VerticalAlignment="Center" Margin="20,0,16,0">
+                        <TextBlock Text="Наступний платіж" Foreground="#6B7294" FontSize="12" FontWeight="Medium"/>
+                        <TextBlock x:Name="NextPaymentText" Text="—" Foreground="#F59E0B" FontSize="21" FontWeight="Bold" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" x:Name="GuestMessage" Background="#1E2238" CornerRadius="14" Padding="24" 
+                Visibility="Collapsed" BorderBrush="#2A2F48" BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,40">
+                <TextBlock Text="🔑" FontSize="52" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                <TextBlock Text="Авторизуйтесь для перегляду полісів" Foreground="White" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Увійдіть в систему, щоб бачити свої страхові поліси" 
+                           Foreground="#6B7294" FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" x:Name="PoliciesPanel" CornerRadius="14" Padding="22"
+                BorderBrush="#2A2F48" BorderThickness="1">
+            <Border.Background>
+                <SolidColorBrush Color="#1E2238"/>
+            </Border.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Список договорів" Foreground="White" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                <DataGrid x:Name="PoliciesGrid" Grid.Row="1" Background="Transparent" BorderThickness="0" 
+                          RowBackground="Transparent" AlternatingRowBackground="#1A1E30"
+                          GridLinesVisibility="None" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" Foreground="#CBD5E1" RowHeight="44">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="#4E5475"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="FontSize" Value="11"/>
+                            <Setter Property="Padding" Value="10,0,10,12"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№ ДОГОВОРУ" Binding="{Binding ContractNumber}" Width="120"/>
+                        <DataGridTextColumn Header="ТИП СТРАХУВАННЯ" Binding="{Binding InsuranceType}" Width="180"/>
+                        <DataGridTextColumn Header="ДАТА ПОЧАТКУ" Binding="{Binding StartDate}" Width="120"/>
+                        <DataGridTextColumn Header="ЗАКІНЧЕННЯ" Binding="{Binding EndDate}" Width="120"/>
+                        <DataGridTextColumn Header="СУМА ₴" Binding="{Binding FormattedAmount}" Width="100"/>
+
+                        <DataGridTemplateColumn Header="СТАТУС" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding StatusBackground}" CornerRadius="6" Padding="10,4" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding StatusDisplay}" Foreground="{Binding StatusForeground}" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
